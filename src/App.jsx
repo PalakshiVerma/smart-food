@@ -7,6 +7,7 @@ import { FoodGrid } from './components/FoodGrid';
 import { SearchBar } from './components/SearchBar';
 import { FilterBar } from './components/FilterBar';
 import { EmptyState } from './components/EmptyState';
+import { FoodModal } from './components/FoodModal';
 import { processRecipes } from './utils/filterUtils';
 
 export function App() {
@@ -36,14 +37,15 @@ export function App() {
   };
 
   const handleAddToCart = (itemToAdd) => {
+    const qty = itemToAdd.quantityToAdd || 1;
     setCart(prevCart => {
       const existing = prevCart.find(i => i.id === itemToAdd.id);
       if (existing) {
         return prevCart.map(i =>
-          i.id === itemToAdd.id ? { ...i, quantity: i.quantity + 1 } : i
+          i.id === itemToAdd.id ? { ...i, quantity: i.quantity + qty } : i
         );
       }
-      return [...prevCart, { ...itemToAdd, quantity: 1 }];
+      return [...prevCart, { ...itemToAdd, quantity: qty }];
     });
   };
 
@@ -132,6 +134,15 @@ export function App() {
           </section>
         )}
       </main>
+
+      {/* Recipe Detail Modal */}
+      {selectedRecipe && (
+        <FoodModal
+          recipe={selectedRecipe}
+          onClose={() => setSelectedRecipe(null)}
+          onAddToCart={handleAddToCart}
+        />
+      )}
 
       <footer className="footer">
         <p>© 2026 Smart Food Ordering Dashboard — Built with React & Vite.</p>
