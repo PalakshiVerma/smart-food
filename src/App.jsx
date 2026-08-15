@@ -8,13 +8,24 @@ import { SearchBar } from './components/SearchBar';
 import { FilterBar } from './components/FilterBar';
 import { EmptyState } from './components/EmptyState';
 import { FoodModal } from './components/FoodModal';
+import { Cart } from './pages/Cart';
 import { processRecipes } from './utils/filterUtils';
 
 export function App() {
   const [activeTab, setActiveTab] = useState('home');
-  const [cart, setCart] = useState([]);
   const [selectedRecipe, setSelectedRecipe] = useState(null);
   
+  // LocalStorage cart state persistence
+  const [cart, setCart] = useState(() => {
+    try {
+      const savedCart = localStorage.getItem('smart-food-cart');
+      return savedCart ? JSON.parse(savedCart) : [];
+    } catch (e) {
+      console.error('Failed to parse cart from localStorage:', e);
+      return [];
+    }
+  });
+
   // Search & Filter State
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('All');
@@ -26,6 +37,15 @@ export function App() {
   });
 
   const { recipes, loading, error, refetch } = useRecipes();
+
+  // Save cart to LocalStorage whenever cart changes
+  useEffect(() => {
+    try {
+      localStorage.setItem('smart-food-cart', JSON.stringify(cart));
+    } catch (e) {
+      console.error('Failed to save cart to localStorage:', e);
+    }
+  }, [cart]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -47,6 +67,24 @@ export function App() {
       }
       return [...prevCart, { ...itemToAdd, quantity: qty }];
     });
+  };
+
+  const handleUpdateQuantity = (id, newQuantity) => {
+    if (newQuantity <= 0) {
+      handleRemoveItem(id);
+      return;
+    }
+    setCart(prevCart =>
+      prevCart.map(item => (item.id === id ? { ...item, quantity: newQuantity } : item))
+    );
+  };
+
+  const handleRemoveItem = (id) => {
+    setCart(prevCart => prevCart.filter(item => item.id !== id));
+  };
+
+  const handleClearCart = () => {
+    setCart([]);
   };
 
   const handleResetFilters = () => {
@@ -115,12 +153,21 @@ export function App() {
         )}
 
         {activeTab === 'cart' && (
+          <Cart
+            cart={cart}
+            onUpdateQuantity={handleUpdateQuantity}
+            onRemoveItem={handleRemoveItem}
+            onClearCart={handleClearCart}
+            onProceedToCheckout={() => setActiveTab('checkout')}
+            onGoToMenu={() => setActiveTab('home')}
+          />
+        )}
+
+        {activeTab === 'checkout' && (
           <section className="animate-fade-in">
-            <h2>Your Shopping Cart 🛒</h2>
+            <h2>Checkout Form 💳</h2>
             <p style={{ color: 'var(--text-secondary)', marginTop: '0.5rem' }}>
-              {cart.length > 0
-                ? `You have ${totalCartCount} item(s) in your cart.`
-                : 'Your cart is currently empty. Go back to Menu to add delicious items!'}
+              Controlled form component and validation rules arriving in next PR!
             </p>
           </section>
         )}
