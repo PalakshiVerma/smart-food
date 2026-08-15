@@ -1337,6 +1337,116 @@ body {
   gap: 1rem;
 }
 
+/* JavaScript Concepts Playground */
+.js-concepts-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.concepts-header h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.concepts-header p {
+  color: var(--text-secondary);
+}
+
+.concepts-tabs {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.concept-tab {
+  padding: 0.65rem 1.2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.concept-tab:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.concept-tab.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.concept-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.concept-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.concept-body h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.code-box {
+  background: #0f172a;
+  color: #38bdf8;
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  font-family: monospace;
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+  border: 1px solid #1e293b;
+}
+
+.console-output {
+  background: var(--bg-tertiary);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.console-output h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.console-output ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-family: monospace;
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+.closure-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
 /* Loader & Skeleton UI */
 .loader-container {
   display: flex;
@@ -1537,5 +1647,11 @@ body {
   }
   .order-conf-card {
     padding: 1.5rem;
+  }
+  .concepts-tabs {
+    flex-direction: column;
+  }
+  .concept-tab {
+    width: 100%;
   }
 }
