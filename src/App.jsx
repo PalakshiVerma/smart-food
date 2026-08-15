@@ -10,6 +10,7 @@ import { EmptyState } from './components/EmptyState';
 import { FoodModal } from './components/FoodModal';
 import { Cart } from './pages/Cart';
 import { Checkout } from './pages/Checkout';
+import { OrderConfirmation } from './pages/OrderConfirmation';
 import { processRecipes } from './utils/filterUtils';
 
 export function App() {
@@ -97,13 +98,12 @@ export function App() {
   };
 
   const handlePlaceOrder = (formData) => {
-    // Basic placeholder order placement handler (Full validation coming in PR 8)
     const orderId = `ORD-${Math.floor(100000 + Math.random() * 900000)}`;
     setCompletedOrder({
       orderId,
       items: [...cart],
       customer: formData,
-      placedAt: new Date().toLocaleTimeString()
+      placedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     });
     setCart([]);
     setActiveTab('order-confirmation');
@@ -187,12 +187,10 @@ export function App() {
         )}
 
         {activeTab === 'order-confirmation' && (
-          <section className="animate-fade-in">
-            <h2>Order Confirmation 🎉</h2>
-            <p style={{ color: 'var(--text-secondary)', marginTop: '0.5rem' }}>
-              Full validation rules and order confirmation receipt coming in next PR!
-            </p>
-          </section>
+          <OrderConfirmation
+            order={completedOrder}
+            onOrderMore={() => setActiveTab('home')}
+          />
         )}
 
         {activeTab === 'js-concepts' && (
