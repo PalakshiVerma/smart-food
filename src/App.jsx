@@ -8,6 +8,7 @@ import { SearchBar } from './components/SearchBar';
 import { FilterBar } from './components/FilterBar';
 import { EmptyState } from './components/EmptyState';
 import { FoodModal } from './components/FoodModal';
+import { JSConceptsModal } from './components/JSConceptsModal';
 import { Cart } from './pages/Cart';
 import { Checkout } from './pages/Checkout';
 import { OrderConfirmation } from './pages/OrderConfirmation';
@@ -193,14 +194,7 @@ export function App() {
           />
         )}
 
-        {activeTab === 'js-concepts' && (
-          <section className="animate-fade-in">
-            <h2>JavaScript Assessment Playground ⚡</h2>
-            <p style={{ color: 'var(--text-secondary)', marginTop: '0.5rem' }}>
-              Explore mandatory JavaScript concepts: Async/Await, Promises vs Callbacks, Closures, Event Loop order, and Hoisting.
-            </p>
-          </section>
-        )}
+        {activeTab === 'js-concepts' && <JSConceptsModal />}
       </main>
 
       {/* Recipe Detail Modal */}
