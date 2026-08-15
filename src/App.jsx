@@ -1,14 +1,25 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Navbar } from './components/Navbar';
 import { useRecipes } from './hooks/useRecipes';
 import { Loader } from './components/Loader';
 import { ErrorMessage } from './components/ErrorMessage';
 import { FoodGrid } from './components/FoodGrid';
+import { SearchBar } from './components/SearchBar';
+import { FilterBar } from './components/FilterBar';
+import { EmptyState } from './components/EmptyState';
+import { processRecipes } from './utils/filterUtils';
 
 export function App() {
   const [activeTab, setActiveTab] = useState('home');
   const [cart, setCart] = useState([]);
   const [selectedRecipe, setSelectedRecipe] = useState(null);
+  
+  // Search & Filter State
+  const [search, setSearch] = useState('');
+  const [category, setCategory] = useState('All');
+  const [cuisine, setCuisine] = useState('All');
+  const [sortBy, setSortBy] = useState('rating-desc');
+
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('smart-food-theme') || 'light';
   });
@@ -36,6 +47,18 @@ export function App() {
     });
   };
 
+  const handleResetFilters = () => {
+    setSearch('');
+    setCategory('All');
+    setCuisine('All');
+    setSortBy('rating-desc');
+  };
+
+  // Filtered recipes memoized using closure utility pipeline
+  const filteredRecipes = useMemo(() => {
+    return processRecipes(recipes, { search, category, cuisine, sortBy });
+  }, [recipes, search, category, cuisine, sortBy]);
+
   const totalCartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
@@ -58,13 +81,30 @@ export function App() {
               </p>
             </section>
 
+            <SearchBar search={search} setSearch={setSearch} />
+
+            <FilterBar
+              category={category}
+              setCategory={setCategory}
+              cuisine={cuisine}
+              setCuisine={setCuisine}
+              sortBy={sortBy}
+              setSortBy={setSortBy}
+              resultCount={filteredRecipes.length}
+              onReset={handleResetFilters}
+            />
+
             {loading && <Loader count={8} />}
 
             {error && <ErrorMessage message={error} onRetry={refetch} />}
 
-            {!loading && !error && (
+            {!loading && !error && filteredRecipes.length === 0 && (
+              <EmptyState onClear={handleResetFilters} />
+            )}
+
+            {!loading && !error && filteredRecipes.length > 0 && (
               <FoodGrid
-                recipes={recipes}
+                recipes={filteredRecipes}
                 onAddToCart={handleAddToCart}
                 onSelectRecipe={setSelectedRecipe}
               />
