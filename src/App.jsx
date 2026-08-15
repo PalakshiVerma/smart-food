@@ -3,10 +3,12 @@ import { Navbar } from './components/Navbar';
 import { useRecipes } from './hooks/useRecipes';
 import { Loader } from './components/Loader';
 import { ErrorMessage } from './components/ErrorMessage';
+import { FoodGrid } from './components/FoodGrid';
 
 export function App() {
   const [activeTab, setActiveTab] = useState('home');
   const [cart, setCart] = useState([]);
+  const [selectedRecipe, setSelectedRecipe] = useState(null);
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('smart-food-theme') || 'light';
   });
@@ -20,6 +22,18 @@ export function App() {
 
   const toggleTheme = () => {
     setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
+  const handleAddToCart = (itemToAdd) => {
+    setCart(prevCart => {
+      const existing = prevCart.find(i => i.id === itemToAdd.id);
+      if (existing) {
+        return prevCart.map(i =>
+          i.id === itemToAdd.id ? { ...i, quantity: i.quantity + 1 } : i
+        );
+      }
+      return [...prevCart, { ...itemToAdd, quantity: 1 }];
+    });
   };
 
   const totalCartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -38,31 +52,22 @@ export function App() {
         {activeTab === 'home' && (
           <div className="animate-fade-in">
             <section className="hero">
-              <h1>Welcome to Smart Food 🍲</h1>
+              <h1>Delicious Meals Delivered Fast 🍕</h1>
               <p>
-                Discover fresh recipes, customize your order, and explore fundamental JavaScript & React concepts in action!
+                Browse through our handcrafted chef recipes, search your favorite dishes, and customize your orders easily.
               </p>
             </section>
 
-            {loading && <Loader count={6} />}
+            {loading && <Loader count={8} />}
 
             {error && <ErrorMessage message={error} onRetry={refetch} />}
 
             {!loading && !error && (
-              <div style={{ background: 'var(--bg-secondary)', padding: '1.5rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-color)' }}>
-                <h3>Loaded {recipes.length} Recipes Successfully 🎉</h3>
-                <p style={{ color: 'var(--text-secondary)', marginTop: '0.5rem' }}>
-                  API data fetching complete. Ready for Food Listing UI component!
-                </p>
-                <div style={{ marginTop: '1rem', display: 'flex', gap: '0.75rem' }}>
-                  <button className="btn btn-secondary" onClick={() => refetch(true)}>
-                    🧪 Test Error State
-                  </button>
-                  <button className="btn btn-primary" onClick={() => refetch(false)}>
-                    🔄 Refetch API Data
-                  </button>
-                </div>
-              </div>
+              <FoodGrid
+                recipes={recipes}
+                onAddToCart={handleAddToCart}
+                onSelectRecipe={setSelectedRecipe}
+              />
             )}
           </div>
         )}
@@ -71,7 +76,9 @@ export function App() {
           <section className="animate-fade-in">
             <h2>Your Shopping Cart 🛒</h2>
             <p style={{ color: 'var(--text-secondary)', marginTop: '0.5rem' }}>
-              Your cart is currently empty. Go back to Menu to add delicious items!
+              {cart.length > 0
+                ? `You have ${totalCartCount} item(s) in your cart.`
+                : 'Your cart is currently empty. Go back to Menu to add delicious items!'}
             </p>
           </section>
         )}
