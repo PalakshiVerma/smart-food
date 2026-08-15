@@ -4,9 +4,54 @@ A modern, responsive frontend web application built with **React 18**, **JavaScr
 
 ---
 
-## 🔗 Repository & GitHub Details
-- **GitHub Repository**: [https://github.com/PalakshiVerma/smart-food](https://github.com/PalakshiVerma/smart-food)
-- **Branching Model**: 10-Pull Request incremental development model merged into `main`.
+## 🚀 How to Start the Application
+
+Follow these steps to run the application locally on your machine:
+
+### 1. Prerequisites
+Ensure you have **Node.js** (v16 or higher) and **npm** installed on your system.
+- Check Node version: `node -v`
+- Check npm version: `npm -v`
+
+### 2. Clone the Repository
+Open your terminal/command prompt and clone the repository:
+```bash
+git clone https://github.com/PalakshiVerma/smart-food.git
+cd smart-food
+```
+
+### 3. Install Dependencies
+Install all required project packages:
+```bash
+npm install
+```
+
+### 4. Start Development Server
+Run the local development server:
+```bash
+npm run dev
+```
+
+After running `npm run dev`, open your browser and navigate to:
+```text
+http://localhost:5173
+```
+
+---
+
+## 🛠️ Additional Commands
+
+### Build for Production
+To generate an optimized production bundle:
+```bash
+npm run build
+```
+
+### Preview Production Build
+To test the generated production build locally:
+```bash
+npm run preview
+```
 
 ---
 
@@ -62,7 +107,7 @@ Embedded interactive tab demonstrating all 6 mandatory JavaScript concepts:
 | Rubric Concept | Real Application Implementation | Location |
 | :--- | :--- | :--- |
 | **Async Data Fetching** | Dynamic recipe fetching via native `fetch` | [recipeApi.js](file:///c:/Users/Admin/Desktop/smart%20food/src/services/recipeApi.js) |
-| **Async / Await** | `getRecipes()` & `getRecipeById()` service functions | [recipeApi.js](file:///c:/Users/Admin/Desktop/smart%20food/src/services/recipeApi.js) |
+| **`async/await`** | `fetchRecipes()` & `fetchRecipeById()` service functions | [recipeApi.js](file:///c:/Users/Admin/Desktop/smart%20food/src/services/recipeApi.js) |
 | **Promises vs Callbacks** | Async API calls + comparison runner | [jsConcepts.js](file:///c:/Users/Admin/Desktop/smart%20food/src/utils/jsConcepts.js) |
 | **Closures** | Higher-order search/filter functions & discount generator | [filterUtils.js](file:///c:/Users/Admin/Desktop/smart%20food/src/utils/filterUtils.js) |
 | **Event Loop** | Interactive logger tracing sync vs microtask vs macrotask order | [JSConceptsModal.jsx](file:///c:/Users/Admin/Desktop/smart%20food/src/components/JSConceptsModal.jsx) |
@@ -72,7 +117,7 @@ Embedded interactive tab demonstrating all 6 mandatory JavaScript concepts:
 | **Controlled Inputs** | Search input and Checkout form inputs | [Checkout.jsx](file:///c:/Users/Admin/Desktop/smart%20food/src/pages/Checkout.jsx) |
 | **Form Validation** | Regex validation rules for email, 10-digit phone, 6-digit PIN | [validators.js](file:///c:/Users/Admin/Desktop/smart%20food/src/utils/validators.js) |
 | **Loading / Error UI** | Shimmer card loader and API error card with retry button | [Loader.jsx](file:///c:/Users/Admin/Desktop/smart%20food/src/components/Loader.jsx) |
-| **Responsive Design** | CSS Grid & Flexbox, media queries for Mobile, Tablet, Desktop | [index.css](file:///c:/Users/Admin/Desktop/smart%20food/src/index.css) |
+| **Responsive Styling** | CSS Grid & Flexbox, media queries for Mobile, Tablet, Desktop | [index.css](file:///c:/Users/Admin/Desktop/smart%20food/src/index.css) |
 
 ---
 
@@ -88,28 +133,3 @@ Embedded interactive tab demonstrating all 6 mandatory JavaScript concepts:
 - `PR 8`: `feature/form-validation` — Form validation rules (email, phone, PIN) & Order Confirmation receipt.
 - `PR 9`: `feature/js-concepts` — Interactive JS Concepts Playground for Event Loop, Closures, Hoisting & Promises.
 - `PR 10`: `feature/final-polish` — Toast notifications, responsive media queries, dark mode & build verification.
-
----
-
-## ⚙️ Setup & Local Installation
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/PalakshiVerma/smart-food.git
-   cd smart-food
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Start local development server:**
-   ```bash
-   npm run dev
-   ```
-
-4. **Build for production:**
-   ```bash
-   npm run build
-   ```
