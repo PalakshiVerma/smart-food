@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { formatCurrency } from '../utils/priceCalculator';
+import { validateCheckoutForm } from '../utils/validators';
 
 const FREE_DELIVERY_THRESHOLD = 499;
 const STANDARD_DELIVERY_FEE = 40;
@@ -27,7 +28,7 @@ export function Checkout({ cart, onPlaceOrder, onBackToCart }) {
       [name]: value
     }));
     
-    // Clear error for field on change
+    // Clear field error on edit
     if (errors[name]) {
       setErrors(prev => ({ ...prev, [name]: null }));
     }
@@ -35,7 +36,14 @@ export function Checkout({ cart, onPlaceOrder, onBackToCart }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onPlaceOrder(formData, errors);
+    const { isValid, errors: validationErrors } = validateCheckoutForm(formData);
+
+    if (!isValid) {
+      setErrors(validationErrors);
+      return;
+    }
+
+    onPlaceOrder(formData);
   };
 
   const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
@@ -53,7 +61,7 @@ export function Checkout({ cart, onPlaceOrder, onBackToCart }) {
       </div>
 
       <div className="checkout-layout">
-        <form className="checkout-form-card" onSubmit={handleSubmit}>
+        <form className="checkout-form-card" onSubmit={handleSubmit} noValidate>
           <h3 className="form-section-title">1. Customer Information</h3>
 
           <div className="form-grid">
