@@ -9,6 +9,7 @@ import { FilterBar } from './components/FilterBar';
 import { EmptyState } from './components/EmptyState';
 import { FoodModal } from './components/FoodModal';
 import { JSConceptsModal } from './components/JSConceptsModal';
+import { Toast } from './components/Toast';
 import { Cart } from './pages/Cart';
 import { Checkout } from './pages/Checkout';
 import { OrderConfirmation } from './pages/OrderConfirmation';
@@ -18,6 +19,7 @@ export function App() {
   const [activeTab, setActiveTab] = useState('home');
   const [selectedRecipe, setSelectedRecipe] = useState(null);
   const [completedOrder, setCompletedOrder] = useState(null);
+  const [toastMessage, setToastMessage] = useState(null);
   
   // LocalStorage cart state persistence
   const [cart, setCart] = useState(() => {
@@ -71,6 +73,8 @@ export function App() {
       }
       return [...prevCart, { ...itemToAdd, quantity: qty }];
     });
+
+    setToastMessage(`Added ${qty}x ${itemToAdd.name} to cart!`);
   };
 
   const handleUpdateQuantity = (id, newQuantity) => {
@@ -85,10 +89,12 @@ export function App() {
 
   const handleRemoveItem = (id) => {
     setCart(prevCart => prevCart.filter(item => item.id !== id));
+    setToastMessage('Item removed from cart');
   };
 
   const handleClearCart = () => {
     setCart([]);
+    setToastMessage('Shopping cart cleared');
   };
 
   const handleResetFilters = () => {
@@ -108,6 +114,7 @@ export function App() {
     });
     setCart([]);
     setActiveTab('order-confirmation');
+    setToastMessage('🎉 Order placed successfully!');
   };
 
   // Filtered recipes memoized using closure utility pipeline
@@ -205,6 +212,9 @@ export function App() {
           onAddToCart={handleAddToCart}
         />
       )}
+
+      {/* Toast Notification */}
+      <Toast message={toastMessage} onClose={() => setToastMessage(null)} />
 
       <footer className="footer">
         <p>© 2026 Smart Food Ordering Dashboard — Built with React & Vite.</p>
