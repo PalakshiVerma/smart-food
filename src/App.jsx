@@ -9,11 +9,13 @@ import { FilterBar } from './components/FilterBar';
 import { EmptyState } from './components/EmptyState';
 import { FoodModal } from './components/FoodModal';
 import { Cart } from './pages/Cart';
+import { Checkout } from './pages/Checkout';
 import { processRecipes } from './utils/filterUtils';
 
 export function App() {
   const [activeTab, setActiveTab] = useState('home');
   const [selectedRecipe, setSelectedRecipe] = useState(null);
+  const [completedOrder, setCompletedOrder] = useState(null);
   
   // LocalStorage cart state persistence
   const [cart, setCart] = useState(() => {
@@ -94,6 +96,19 @@ export function App() {
     setSortBy('rating-desc');
   };
 
+  const handlePlaceOrder = (formData) => {
+    // Basic placeholder order placement handler (Full validation coming in PR 8)
+    const orderId = `ORD-${Math.floor(100000 + Math.random() * 900000)}`;
+    setCompletedOrder({
+      orderId,
+      items: [...cart],
+      customer: formData,
+      placedAt: new Date().toLocaleTimeString()
+    });
+    setCart([]);
+    setActiveTab('order-confirmation');
+  };
+
   // Filtered recipes memoized using closure utility pipeline
   const filteredRecipes = useMemo(() => {
     return processRecipes(recipes, { search, category, cuisine, sortBy });
@@ -164,10 +179,18 @@ export function App() {
         )}
 
         {activeTab === 'checkout' && (
+          <Checkout
+            cart={cart}
+            onPlaceOrder={handlePlaceOrder}
+            onBackToCart={() => setActiveTab('cart')}
+          />
+        )}
+
+        {activeTab === 'order-confirmation' && (
           <section className="animate-fade-in">
-            <h2>Checkout Form 💳</h2>
+            <h2>Order Confirmation 🎉</h2>
             <p style={{ color: 'var(--text-secondary)', marginTop: '0.5rem' }}>
-              Controlled form component and validation rules arriving in next PR!
+              Full validation rules and order confirmation receipt coming in next PR!
             </p>
           </section>
         )}
