@@ -3,7 +3,8 @@
 A modern, responsive frontend web application built with **React 18**, **JavaScript (ES6+)**, and **Vite**, demonstrating core JavaScript, React, and frontend development assessment concepts.
 
 ---
-
+#Deploy on 
+https://smart-food-psi.vercel.app/
 ## 🚀 How to Start the Application
 
 Follow these steps to run the application locally on your machine:
